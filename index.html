@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Calculator</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="manifest" href="manifest.json">
+
+    <style>
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            transition: 0.5s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        body.dark { background: linear-gradient(135deg,#0f2027,#2c5364,#1c92d2); color: white; }
+        body.light { background: linear-gradient(135deg,#ffffff,#dfe9f3); color: black; }
+
+        .container {
+            width: 360px;
+            padding: 20px;
+            border-radius: 25px;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 8px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .tabs button { flex: 1; margin: 5px; }
+
+        .tabs { display: flex; }
+
+        .tab-content { display: none; }
+        .active { display: block; }
+
+        input, select {
+            width: 95%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: none;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 10px;
+        }
+
+        .subheading {
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: -5px;
+            margin-bottom: 10px;
+        }
+
+        .theme-btn {
+            padding: 8px 12px;
+            position: right;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.4s;
+        }
+
+#themeIcon 
+        {
+            display: inline-block;
+            transition: transform 0.5s ease, opacity 0.3s;
+        }
+
+/* Rotate animation */
+        .rotate {
+            transform: rotate(180deg) scale(1.2);
+            opacity: 0.5;
+        }
+
+#about  {
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .menu {
+            position: left;
+            top: 10px;
+            right: 10px;
+        }
+
+        .menu button {
+            font-size: 20px;
+            background: transparent;
+            color: inherit;
+        } 
+
+        .dropdown {
+            display: none;
+            position: left;
+            right: 0;
+            top: 30px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 10px;
+            width: 160px;
+        }
+
+        
+        .dropdown p:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .theme-btn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 1000;
+
+            padding: 10px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+
+            transition: 0.3s;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+
+<body class="dark">
+
+<div class="container">
+
+<div class="menu">
+    <button onclick="toggleMenu()">⋮</button>
+
+    <div id="dropdown" class="dropdown">
+        <p onclick="showTab('about')">About Creator</p>
+        <p onclick="installApp()"> Install App</p>
+    </div>
+
+    <button class="theme-btn" onclick="toggleMode()">
+    <span id="themeIcon">🌙</span>
+</button>
+</div>
+<center>
+    <h2>Simple Calculator</h2>
+</center>
+<p class="subheading">❤️..BY GANESH V..❤️</p>
+
+<div class="tabs">
+    <button onclick="showTab('calc')">🖩calculation</button>
+    <button onclick="showTab('unit')">🔄unit converter</button>
+    <button onclick="showTab('currency')">💲currency converter</button>
+    <button onclick="showTab('age')">📅Age calculater</button>
+</div>
+<div id="about" class="tab-content">
+    
+    <h3>About Creator</h3>
+
+    <p><b>Name:</b> Ganesh V</p>
+
+    <p>
+        Passionate beginner software developer 🚀<br>
+        Interested in building smart apps, UI design, and learning new technologies.
+    </p>
+
+    <p>
+        💡 This app is built as a multi-tool smart calculator with modern UI.
+    </p>
+
+    <p>
+        📫 Connect:
+        <br>
+        <a>https://www.youtube.com/@ganesh_tech1628</a>
+    </p>
+
+</div>
+
+<div id="calc" class="tab-content active">
+    <input id="display" readonly>
+
+    <div class="calc-grid">
+        <button onclick="clearDisplay()">AC</button>
+        <button onclick="backspace()">⌫</button>
+        <button onclick="percentage()">%</button>
+        <button onclick="press('/')"> / </button>
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button onclick="press('*')">*</button>
+
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button onclick="press('-')">-</button>
+
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button onclick="press('+')">+</button>
+
+        <button onclick="press('00')">00</button>
+        <button onclick="press('0')">0</button>
+        <button onclick="press('.')">.</button>
+        <button onclick="calculate()">=</button>
+        
+
+    </div>
+</div>
+
+<div id="unit" class="tab-content">
+    <input id="unitValue">
+    <select id="unitType">
+        <option value="mbToGb">MB → GB</option>
+        <option value="gbToMb">GB → MB</option>
+    </select>
+    <button onclick="convertUnit()">Convert</button>
+    <p id="unitResult"></p>
+</div>
+
+<div id="currency" class="tab-content">
+    <input id="amount">
+    <select id="from"><option>INR</option><option>USD</option></select>
+    <select id="to"><option>USD</option><option>INR</option></select>
+    <button onclick="convertCurrency()">Convert</button>
+    <p id="currencyResult"></p>
+</div>
+
+<div id="age" class="tab-content">
+    <input type="date" id="dob">
+    <button onclick="calculateAge()">Calculate</button>
+    <p id="ageResult"></p>
+</div>
+
+</div>
+
+<script>
+
+// DARK MODE
+window.onload = () => {
+    document.body.className = localStorage.getItem("mode") || "dark";
+};
+
+// TOGGLE MENU
+function toggleMenu() {
+    let menu = document.getElementById("dropdown");
+
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+// CLOSE MENU WHEN CLICK OUTSIDE
+document.addEventListener("click", function(e) {
+    let menu = document.getElementById("dropdown");
+    let button = document.querySelector(".menu button");
+
+    if (!menu.contains(e.target) && !button.contains(e.target)) {
+        menu.style.display = "none";
+    }
+});
+
+function toggleMode() {
+    let body = document.body;
+    let icon = document.getElementById("themeIcon");
+
+    // Add animation
+    icon.classList.add("rotate");
+
+    setTimeout(() => {
+
+        let newMode = body.className === "dark" ? "light" : "dark";
+        body.className = newMode;
+
+        // Change icon
+        icon.textContent = newMode === "dark" ? "🌙" : "☀️";
+
+        localStorage.setItem("mode", newMode);
+
+        icon.classList.remove("rotate");
+
+    }, 200);
+}
+
+// TABS
+function showTab(tab) {
+    document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+    document.getElementById(tab).classList.add("active");
+}
+
+// CALCULATOR
+function press(v){ document.getElementById("display").value += v; }
+function clearDisplay(){ document.getElementById("display").value = ""; }
+
+function calculate(){
+    try{
+        document.getElementById("display").value =
+            eval(document.getElementById("display").value);
+    }catch{ alert("Invalid"); }
+}
+
+// UNIT
+function convertUnit(){
+    let v = parseFloat(unitValue.value);
+    unitResult.innerText =
+        unitType.value === "mbToGb" ? (v/1024)+" GB" : (v*1024)+" MB";
+}
+
+// CURRENCY
+async function convertCurrency(){
+    let res = await fetch(`https://api.exchangerate-api.com/v4/latest/${from.value}`);
+    let data = await res.json();
+    currencyResult.innerText = (amount.value * data.rates[to.value]).toFixed(2);
+}
+
+// AGE
+function calculateAge(){
+    let dobDate = new Date(dob.value);
+    let today = new Date();
+    let age = today.getFullYear() - dobDate.getFullYear();
+    ageResult.innerText = age + " years";
+}
+
+// INSTALL BUTTON
+let deferredPrompt;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+});
+
+function installApp() {
+    if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => {
+            deferredPrompt = null;
+        });
+    } else {
+        alert("Install not available yet");
+    }
+}
+
+// NOTIFICATIONS
+function sendNotification() {
+    if (Notification.permission === "granted") {
+        new Notification("Reminder!", { body: "Check your tasks!" });
+    } else {
+        Notification.requestPermission();
+    }
+}
+
+// SERVICE WORKER
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+
+// BACKSPACE (delete one character)
+function backspace() {
+    let display = document.getElementById("display");
+    display.value = display.value.slice(0, -1);
+}
+
+// CLEAR ALL (already exists, keep this)
+function clearDisplay() {
+    document.getElementById("display").value = "";
+}
+
+// KEYBOARD SUPPORT
+document.addEventListener("keydown", function (e) {
+
+    let display = document.getElementById("display");
+
+    // Numbers
+    if (!isNaN(e.key)) {
+        display.value += e.key;
+    }
+
+    // Operators
+    if (["+", "-", "*", "/"].includes(e.key)) {
+        display.value += e.key;
+    }
+
+    // Decimal
+    if (e.key === ".") {
+        display.value += ".";
+    }
+
+    // Enter = Calculate
+    if (e.key === "Enter") {
+        e.preventDefault();
+        calculate();
+    }
+
+    // Backspace = delete one
+    if (e.key === "Backspace") {
+        e.preventDefault();
+        backspace();
+    }
+
+    // Escape = clear all
+    if (e.key === "Escape") {
+        clearDisplay();
+    }
+});
+
+// PERCENTAGE FUNCTION
+function percentage() {
+    let display = document.getElementById("display");
+
+    try {
+        let value = eval(display.value);
+        display.value = value / 100;
+    } catch {
+        alert("Invalid input");
+    }
+}
+window.onload = function() {
+    let mode = localStorage.getItem("mode") || "dark";
+    document.body.className = mode;
+
+    let icon = document.getElementById("themeIcon");
+    icon.textContent = mode === "dark" ? "🌙" : "☀️";
+};
+document.querySelector(".subheading").innerText =
+    "Powered by GANESH V ";
+</script>
+
+</body>
+</html>
